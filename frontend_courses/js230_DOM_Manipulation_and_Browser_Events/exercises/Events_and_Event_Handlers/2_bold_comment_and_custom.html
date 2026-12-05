@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <title>Bold Element + Custom</title>
+  </head>
+  <body>
+    <section>Hello World</section>
+    <p>Greetings!</p>
+  </body>
+  <script>
+    function makeBold(element) {
+      element.style.fontWeight = 'bold';
+      
+      let boldedEvent = new CustomEvent('bolded', {
+        detail: {message: `${element.tagName} was bolded!`}
+      });
+      
+      element.dispatchEvent(boldedEvent);
+    }
+
+    let sectionElement = document.querySelector('section');
+
+    sectionElement.addEventListener('bolded', (event) => {
+      event.target.classList.add('highlight');
+      alert(event.detail.message);
+    });
+
+    makeBold(sectionElement);
+
+
+    console.log(sectionElement.classList.contains('highlight')); // true
+    console.log(sectionElement.style.fontWeight); // "bold"
+  </script>
+</html>
+
