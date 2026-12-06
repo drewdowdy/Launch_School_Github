@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buggy Code</title>
+</head>
+<style>
+  img {
+    display: block;
+    width: 15%;
+    margin-top: 10px;
+    cursor: auto;
+  }
+</style>
+<body>
+  
+  <a href="https://www.launchschool.com">
+    Home
+    <img src="https://d1nrfq3cstnmkv.cloudfront.net/exercises/events_event_handlers/ls_logo.png" />
+  </a>
+
+</body>
+<script>
+  /*
+  The code below is buggy. The person who created the code expects that nothing will happen when the user clicks on the image. This, however, isn't the case; clicking the image still brings the user to another web page.
+
+  Study the code and explain the bug.
+  
+  Answer: 
+  stopPropagation() prevents listeners along the propagation from firing but it does not stop the default behavior of the closest ancestor element's default behavior, which in this case is the link clicking behavior.
+  The behavior we are after is to use `preventDefault()`. This will stop the closest ancestor activation target's default behavior (like a form's submit button or an `a` tag's link) from executing.
+  */
+  document.querySelector('img').addEventListener('click', event => {
+    event.stopPropagation();
+    // event.preventDefault();
+  }, false);
+</script>
+</html>
+
+
