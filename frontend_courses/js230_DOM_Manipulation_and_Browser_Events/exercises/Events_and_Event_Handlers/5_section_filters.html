@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 5</title>
+</head>
+<body>
+  
+  <form id="selection-filters" method="post" action="#">
+    <select id="animal-classifications">
+      <option value="Classifications" selected>Classifications</option>
+      <option value="Vertebrate">Vertebrate</option>
+      <option value="Warm-blooded">Warm-blooded</option>
+      <option value="Cold-blooded">Cold-blooded</option>
+      <option value="Mammal">Mammal</option>
+      <option value="Bird">Bird</option>
+    </select>
+    <select id="animals">
+      <option value="Animals" selected>Animals</option>
+      <option value="Bear">Bear</option>
+      <option value="Turtle">Turtle</option>
+      <option value="Whale">Whale</option>
+      <option value="Salmon">Salmon</option>
+      <option value="Ostrich">Ostrich</option>    
+    </select>
+    <button id="clear" type="button">Clear</button>  
+  </form>
+
+</body>
+<script>
+  /*
+  Given the HTML above, write some JavaScript code that updates the options on one dropdown when the selection in the other dropdown changes. For instance, when the user chooses an option under Classifications, the items in the Animals dropdown should change accordingly. Use the lookup tables below to see which animals and classifications go together.
+
+  Selection Change with Filter1: Animal Classifications
+
+  | Selection	   |  Animals Options                      |
+  |--------------|---------------------------------------|
+  | Vertebrate	 |  Bear, Turtle, Whale, Salmon, Ostrich |
+  | Warm-blooded |	Bear, Whale, Ostrich                 |
+  | Cold-blooded |	Salmon, Turtle                       |
+  | Mammal	     |  Bear, Whale                          |
+  | Bird	       |  Ostrich                              |
+
+  Selection Change with Filter2: Animals
+
+  | Selection	Animal | Classifications Options          |
+  |------------------|----------------------------------|
+  | Bear	           | Vertebrate, Warm-blooded, Mammal |
+  | Turtle	         | Vertebrate, Cold-blooded         |
+  | Whale	           | Vertebrate, Warm-blooded, Mammal |
+  | Salmon	         | Vertebrate, Cold-blooded         |
+  | Ostrich	         | Vertebrate, Warm-blooded, Bird   |
+  
+  === BRAINSTORM ===
+
+  use 2 objects
+    - animal --> classification
+    - classification --> animal
+
+  actually, only need one object
+    - just have all options as keys
+  */
+
+  const NEW_SELECTIONS = {
+    Vertebrate: ['Bear', 'Turtle', 'Whale', 'Salmon', 'Ostrich'],
+    'Warm-blooded': ['Bear', 'Whale', 'Ostrich'],
+    'Cold-blooded': ['Salmon', 'Turtle'],
+    Mammal: ['Bear', 'Whale'],
+    Bird: ['Ostrich'],
+    Bear: ['Vertebrate', 'Warm-blooded', 'Mammal'],
+    Turtle: ['Vertebrate', 'Cold-blooded'],
+    Whale: ['Vertebrate', 'Warm-blooded', 'Mammal'],
+    Salmon: ['Vertebrate', 'Cold-blooded'],
+    Ostrich: ['Vertebrate', 'Warm-blooded', 'Bird'],
+  };
+
+  function updateOptions(select, newSelections) {
+    [...select.children].forEach(option => {
+      if (!newSelections.includes(option.value)) {
+        option.hidden = true;
+      }
+    });
+  }
+
+  let form = document.querySelector('#selection-filters');
+  let clearButton = document.querySelector('#clear');
+  let classifications = document.querySelector('#animal-classifications');
+  let animals = document.querySelector('#animals');
+
+  form.addEventListener('change', event => {
+    let value = event.target.value;
+    let newSelections = NEW_SELECTIONS[value];
+    
+    if (event.target === classifications) {
+      updateOptions(animals, newSelections);
+    } else if (event.target === animals) {
+      updateOptions(classifications, newSelections);
+    }
+  });
+
+  clearButton.addEventListener('click', event => {
+    form.reset();
+
+    [...animals.children].forEach(opt => opt.hidden = false);
+    [...classifications.children].forEach(opt => opt.hidden = false);
+  });
+
+</script>
+</html>
