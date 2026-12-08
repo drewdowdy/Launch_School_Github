@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 7: Delegate Event Function</title>
+</head>
+<body>
+  
+  <main>
+    <section>
+      <h1>Header</h1>
+      <p>Content</p>
+    </section>
+    <aside>
+      <h2>Sub Side Notes</h2>
+      <p>Note 1</p>
+      <p>Note 2</p>
+    </aside>
+  </main>
+  <nav>
+    <p>Side Note</p>
+  </nav>
+
+</body>
+<script>
+  /*
+  Implement a function delegateEvent(parentElement, selector, eventType, callback) that uses event delegation to handle events on descendant elements.
+
+  Your function should:
+  - Attach a single event listener of type eventType to parentElement.
+  - When an event bubbles up from a descendant that matches selector, invoke callback(event).
+  - Return true if parentElement is a valid DOM element and the event listener was added.
+  - Return undefined if parentElement is not a valid element.
+  - Assume all event listeners use the bubbling phase.
+  */
+
+ function delegateEvent(parentElement, selector, eventType, callback) {
+  if (parentElement && parentElement instanceof Element) { // IF parentElement is a valid element
+    parentElement.addEventListener(eventType, event => {
+      let validDecendants = [...parentElement.querySelectorAll(selector)];
+
+      if (validDecendants.includes(event.target)) {
+        callback(event);
+      }
+    });
+
+    return true;
+  } // implicitly returns `undefined`
+ }
+
+ // Possible elements for use with the scenarios
+  const element1 = document.querySelector('table');
+  const element2 = document.querySelector('main h1');
+  const element3 = document.querySelector('main');
+
+  // Possible callback for use with the scenarios
+  const callback = ({target, currentTarget}) => {
+    alert(`Target: ${target.tagName}\nCurrent Target: ${currentTarget.tagName}`);
+  };
+
+  // Scenario 1
+  // console.log(delegateEvent(element1, 'p', 'click', callback));
+
+  // Returns undefined.
+  // It doesn't add an event listener to any elements.
+
+  // Scenario 2
+  // console.log(delegateEvent(element2, 'p', 'click', callback));
+
+  // Returns true.
+  // It adds a click event listener to element2.
+  // element2 has no descendant matching 'p', so the callback never triggers.
+
+  // Scenario 3
+  // console.log(delegateEvent(element2, 'h1', 'click', callback));
+
+  // Returns true.
+  // It adds a click event listener to element2.
+  // element2 has no descendant matching 'h1', so the callback never triggers.
+
+  // Scenario 4
+  // console.log(delegateEvent(element3, 'h1', 'click', callback));
+
+  // Returns true.
+  // It adds a click event listener to element3.
+  // If you click the h1 element that contains the text "Header," the callback function should trigger and display an alert message, e.g., 'Target: H1\nCurrent Target: MAIN'.
+  // If you click anywhere else, the callback function does not trigger.
+
+  // Scenario 5
+  // console.log(delegateEvent(element3, 'aside p', 'click', callback));
+
+  // Returns true.
+  // It adds a click event listener to element3.
+  // If you click a p element that is a descendant of aside element inside main, the callback function should trigger and display an alert message, e.g., 'Target: P\nCurrent Target: MAIN'.
+  // If you click anywhere else, the callback function does not trigger.
+
+  // Scenario 6
+  console.log(delegateEvent(element2, 'p', 'click', callback));
+
+  // Returns true.
+  // It adds a click event listener to element2.
+  // If you click anywhere on the page, the callback function does not trigger.
+  const newP = document.createElement('P');
+  const newContent = document.createTextNode('New Paragraph');
+  newP.appendChild(newContent);
+
+  element2.appendChild(newP);
+  // If you click the p element that contains the text "New Paragraph", the callback function should trigger and display an alert message, e.g., 'Target: P\nCurrent Target: H1'.
+  // If you click anywhere else, the callback function does not trigger.
+
+</script>
+</html>
