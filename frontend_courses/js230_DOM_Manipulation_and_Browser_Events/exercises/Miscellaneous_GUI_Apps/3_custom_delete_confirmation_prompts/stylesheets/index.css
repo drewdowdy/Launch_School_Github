@@ -1,0 +1,50 @@
+body {
+  background-color: green;
+}
+h2 {
+  color: white;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style-type: none;
+  max-width: 300px;
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 10px;
+  background-color: white;
+  color: black;
+}
+span {
+  text-align: right;
+}
+#overlay {
+  position: fixed;
+  inset: 0;
+  opacity: 50%;
+  background-color: black;
+}
+#confirm-prompt {
+  position: fixed;
+  border-radius: 3px;
+  padding: 20px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  background-color: white;
+  z-index: 101;
+}
+button#confirm-yes {
+  color: white;
+  background-color: red;
+}
+button#confirm-no {
+  color: white;
+  background-color: green;
+}
+.hidden {
+  display: none;
+}
