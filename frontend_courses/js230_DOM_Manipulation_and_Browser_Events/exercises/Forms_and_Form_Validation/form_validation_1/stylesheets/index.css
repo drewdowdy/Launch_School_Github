@@ -1,0 +1,41 @@
+body {
+  background-color: green;
+  font-family: Arial, Helvetica, sans-serif;
+}
+h2 {
+  color: white;
+}
+form {
+  padding: 20px;
+
+  background-color: white;
+}
+label {
+  display: block;
+}
+input {
+  display: inline-block;
+}
+label, div {
+  margin-top: 10px;
+}
+button {
+  display: block;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 5px;
+  color: white;
+  background-color: green;
+}
+.hidden {
+  display: none;
+}
+button:disabled {
+  background-color: gray;
+  opacity: 60%;
+  cursor: not-allowed;
+}
+.error-message {
+  color: red;
+  margin-left: 10px;
+}
