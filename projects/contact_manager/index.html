@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  <link rel="stylesheet" href="./stylesheets/index.css">
+  <script src="./javascripts/jquery.js"></script>
+  <script src="./javascripts/handlebars.js"></script>
+  <script src="./javascripts/app.js"></script>
+</head>
+<body>
+  <h1>Contacts</h1>
+
+  <p id="status-message"></p>
+
+  <input type="text" id="search" placeholder="Search">
+  <button id="add-contact-btn">Add Contact</button>
+
+  <ul id="contacts-list"></ul>
+  <button type="button" id="show-all" hidden>Show All</button>
+
+  <form action="post" id="add-contact-form" hidden>
+    <label for="full-name">Full Name</label>
+    <input type="text" id="full-name" name="full_name">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email">
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone_number">
+
+    <label for="tags">Tags (comma separated)</label>
+    <input type="text" id="tags" name="tags">
+
+    <button type="submit" id="submit-btn">Submit</button>
+    <button type="button" id="cancel-btn">Cancel</button>
+  </form>
+</body>
+</html>
